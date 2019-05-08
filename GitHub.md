@@ -15,5 +15,5 @@ git commit -m "LFS track pdf, png, dta, csv files"
 git push
 ~~~
 
-    Note that not all users need to do this; it only needs to be done once per repository.
+- Note that not all users need to do this; it only needs to be done once per repository.
 - If a project anticipates other large/binary file types to be kept under version control, those file types should be added to the list tracked by LFS as above.
