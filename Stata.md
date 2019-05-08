@@ -1,0 +1,1 @@
+See the gui2de Stata style guide [at this link](https://docs.google.com/document/d/1AgTZWVH1wrxREk2nxHyKoAHHyq0iJZzbbXsFYUNO8BM/edit)
