@@ -1,6 +1,8 @@
 # SurveyCTO resources:
 
 - [DIME advanced SurveyCTO training slides](https://github.com/worldbank/DIME-Resources/raw/master/survey-cto.pdf)
+- [SurveyCTO Online Training Course](https://surveycto.course.tc/surveycto-onboarding-1/c/)
+&nbsp;_The online training course is administered via TechChange. You need to create a TechChange account to be able to take it. It is comprised of 3 modules: (1) Overview, (2) Form Design, (3) Data Collection. The first two modules are available online. The first one has great visualizations and short videos to explain how SurveyCTO works in the backend and can be done in less than an hour. The second one includes some practical exercises that can be done with a free account which can be created [here](https://www.surveycto.com/)._
 
 # SurveyCTO style guide:
 
