@@ -1,6 +1,8 @@
 ##  Getting started with Git and Github
 
-[Git for beginners on StackExchange](https://stackoverflow.com/questions/315911/git-for-beginners-the-definitive-practical-guide)
+- [Git for beginners on StackExchange](https://stackoverflow.com/questions/315911/git-for-beginners-the-definitive-practical-guide)
+- [DIME training materials, including git](https://github.com/worldbank/DIME-Resources)
+- Gentzkow and Shapiro [book](https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf), [RA manual](https://github.com/gslab-econ/ra-manual/wiki/Getting-Started)
 
 ## What to keep under version control, and how 
 
