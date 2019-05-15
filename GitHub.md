@@ -1,4 +1,14 @@
-##  Getting started with Git and Github
+##  Getting started 
+
+To get started, all users should do three things:
+
+1. [Install git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+2. Install [git-lfs](https://git-lfs.github.com)
+3. (Optionally) install the [Github desktop client](https://desktop.github.com/).
+
+The first of these is the backbone of working with git, and allows the most flexible set of operations. The second handles larger files without blowing up repository sizes and slowing transfer speeds any more than necessary. And the third is a user-friendly interface for the basic git operations, which eases the learning curve considerably.
+
+##  Resources for learning about git, github, and related practices
 
 - [Git for beginners on StackExchange](https://stackoverflow.com/questions/315911/git-for-beginners-the-definitive-practical-guide)
 - [DIME training materials, including git](https://github.com/worldbank/DIME-Resources)
@@ -7,6 +17,8 @@
 ## What to keep under version control, and how 
 
 We will version all files (with the exception of anything in a /temp/ folder), but will use git-lfs to version binary files that would otherwise blow up the repository size.
+
+This means we will version both **data** and **code**.
 
 - See [here](https://git-lfs.github.com/) for instructions to install git-lfs on your local machine.
 - When initializing the repository, all files of the following types should be set to be tracked using git-lfs:  *.pdf, *.png, *.dta, *.csv. This is accomplished by executing the following steps at the command line, from within the repository:
