@@ -2,7 +2,7 @@
 
 To get started, all users should do three things:
 
-1. [Install git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+1. Install [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 2. Install [git-lfs](https://git-lfs.github.com)
 3. (Optionally) install the [Github desktop client](https://desktop.github.com/).
 
