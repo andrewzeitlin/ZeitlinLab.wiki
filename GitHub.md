@@ -13,6 +13,7 @@ The first of these is the backbone of working with git, and allows the most flex
 - [Git for beginners on StackExchange](https://stackoverflow.com/questions/315911/git-for-beginners-the-definitive-practical-guide)
 - [DIME training materials, including git](https://github.com/worldbank/DIME-Resources)
 - Gentzkow and Shapiro [book](https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf), [RA manual](https://github.com/gslab-econ/ra-manual/wiki/Getting-Started)
+- [A nice slide deck](https://raw.githack.com/uo-ec607/lectures/master/02-git/02-Git.html#66) from Grant McDermott (with emphasis on R but plenty about the command line)
 
 ## What to keep under version control, and how 
 
