@@ -10,6 +10,7 @@ The first of these is the backbone of working with git, and allows the most flex
 
 ##  Resources for learning about git, github, and related practices
 
+- [Atlassian git tutorial materials](https://www.atlassian.com/git)
 - [Git for beginners on StackExchange](https://stackoverflow.com/questions/315911/git-for-beginners-the-definitive-practical-guide)
 - [DIME training materials, including git](https://github.com/worldbank/DIME-Resources)
 - Gentzkow and Shapiro [book](https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf), [RA manual](https://github.com/gslab-econ/ra-manual/wiki/Getting-Started)
