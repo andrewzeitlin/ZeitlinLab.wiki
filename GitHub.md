@@ -64,7 +64,7 @@ If content inside a submodule (for example, a /paper/ folder) is changed from th
 
 ### Removing submodules
 
-If a submodule ever needs to be removed from a project, do so using the following three steps [source](https://stackoverflow.com/a/36593218):
+If a submodule ever needs to be removed from a project, do so using the following three steps ([source](https://stackoverflow.com/a/36593218)):
 
 1. Remove the submodule entry from .git/config
     ~~~
