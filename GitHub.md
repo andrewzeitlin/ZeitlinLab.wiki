@@ -57,3 +57,24 @@ where `destination_folder` is the name of the folder in which the submodule will
 We will keep all issues/comments/planning in the parent module. Use Overleaf comments to flag issues in the draft.
 
 ### Pushing content to submodules
+
+If content inside a submodule (for example, a /paper/ folder) is changed from the parent, then these changes can be pushed to github by:
+1. first, change directories to inside the submodule (or if using github desktop, switch to the submodule), and stage and push changes;
+2. second, change directories to the parent repository, and stage and push changes.
+
+### Removing submodules
+
+If a submodule ever needs to be removed from a project, do so using the following three steps [source](https://stackoverflow.com/a/36593218):
+
+1. Remove the submodule entry from .git/config
+    ~~~
+    git submodule deinit -f path/to/submodule
+    ~~~
+2. Remove the submodule directory from the superproject's .git/modules directory
+    ~~~
+    rm -rf .git/modules/path/to/submodule
+    ~~~
+3.  Remove the entry in .gitmodules and remove the submodule directory located at path/to/submodule
+    ~~~
+    git rm -f path/to/submodule
+    ~~~ 
