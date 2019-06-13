@@ -56,11 +56,37 @@ where `destination_folder` is the name of the folder in which the submodule will
 
 We will keep all issues/comments/planning in the parent module. Use Overleaf comments to flag issues in the draft.
 
+### Pulling updates from submodules
+
+Updating a submodule when it has been updated on the remote repository can be done in one of two ways.
+
+One option is to (1) change directories to inside the submodule, and pull changes; followed by (2) changing directories to the parent repository, stage and push changes there.
+
+Alternatively, this can be done in one step from the parent repository with the command 
+~~~
+git submodule update --remote --merge
+~~~
+
+It can be helpful to create an 'alias' for this that makes the syntax easier. Within a repository, 
+~~~
+git config alias.supdate 'submodule update --remote --merge'
+~~~
+or add the `--global` option and do this only once per machine.  Then `git spush` does the work of updating submodules.
+
 ### Pushing content to submodules
 
 If content inside a submodule (for example, a /paper/ folder) is changed from the parent, then these changes can be pushed to github by:
 1. first, change directories to inside the submodule (or if using github desktop, switch to the submodule), and stage and push changes;
 2. second, change directories to the parent repository, and stage and push changes.
+
+Alternatively, this can be accomplished from the parent directory with an alias `spush`, which can be set up by 
+~~~
+git config alias.spush 'push --recurse-submodules=on-demand'
+~~~
+
+###  Faciltiating pulling updates to local copy of submodules, and pushing updates of submodules together with the parent repository
+
+These two aims can be accomplished
 
 ### Removing submodules
 
