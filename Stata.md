@@ -117,6 +117,6 @@
 ~~~
 //  TODO:az332: fix this by 2016.08.01
 ~~~
-	has the added advantage that SublimeText's 'ToDoReview' plugin, and similar features in other text editors, will automatically generate a navigable list of such issues across a given project.
+has the added advantage that SublimeText's 'ToDoReview' plugin, and similar features in other text editors, will automatically generate a navigable list of such issues across a given project.
 
 - Text editors. Consider alternative text editors for writing your do files. SublimeText is fantastic and available on the gui2de server.  Snippets are simple to write for text that needs to be entered frequently; code folding is more flexible; stata integration is via a package that can be installed within the program itself (on Windows machines: StataEditor package seems best -- configuration instructions for this program on the gui2de server are in Appendix A).  Other helpful packages include ToDoReview (which pulls together a task list for your current project), and themes etc on a more superficial level. 
