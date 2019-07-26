@@ -71,7 +71,7 @@ It can be helpful to create an 'alias' for this that makes the syntax easier. Wi
 ~~~
 git config alias.supdate 'submodule update --remote --merge'
 ~~~
-or add the `--global` option and do this only once per machine.  Then `git spush` does the work of updating submodules.
+or add the `--global` option and do this only once per machine.  Then `git spull` does the work of updating submodules.
 
 ### Pushing content to submodules
 
@@ -83,10 +83,6 @@ Alternatively, this can be accomplished from the parent directory with an alias 
 ~~~
 git config alias.spush 'push --recurse-submodules=on-demand'
 ~~~
-
-###  Faciltiating pulling updates to local copy of submodules, and pushing updates of submodules together with the parent repository
-
-These two aims can be accomplished
 
 ### Removing submodules
 
