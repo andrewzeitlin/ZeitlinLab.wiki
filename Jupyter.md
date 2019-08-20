@@ -16,6 +16,12 @@ Installing the Stata kernel allows your code to call Stata commands natively, al
 
 For Mac users, some tips from my excellent TAs on getting this to work [here](https://github.com/andrewzeitlin/ZeitlinLab/raw/master/assets/pdf/Getting%20stata_kernel%20to%20Work%20on%20MacOS.pdf)
 
+On Windows, the magic 
+~~~
+%show_gui
+~~~
+opens the live instance of Stata, allowing users to use Jupyter just as they would the do-file editor.  (More detail on magics [here](https://kylebarron.dev/stata_kernel/using_stata_kernel/magics/)).
+
 #  nbextensions
 
 In addition, you may find it helpful to be able to work with Jupyter's nbextensions, which add some additional functionality to your notebooks. If so, then after following the steps above, you would follow instructions here to: 
