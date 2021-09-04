@@ -24,13 +24,13 @@ This means we will version both **data** and **code**.
 
 - See [here](https://git-lfs.github.com/) for instructions to install git-lfs on your local machine.
 - When initializing the repository, all files of the following types should be set to be tracked using git-lfs:  *.pdf, *.png, *.dta, *.csv. This is accomplished by executing the following steps at the command line, from within the repository:
-~~~
+```
 git lfs install
 git lfs track "*.pdf" "*.png" "*.dta" "*.csv" "*.xls*"
 git add .gitattributes
 git commit -m "LFS track pdf, png, dta, csv files"
 git push
-~~~
+```
 - Note that not all users need to do this; it only needs to be done once per repository.
 - If a project anticipates other large/binary file types to be kept under version control, those file types should be added to the list tracked by LFS as above.
 
@@ -43,9 +43,9 @@ For an introduction to submodules, see [this helpful blog post](https://github.b
 ###  Creating submodules
 
 Submodules will typically be added by a PI.  They can be added (using https) with 
-~~~
+```
 git submodule add https://github.com/andrewzeitlin/submodule_repo_name   destination_folder
-~~~
+```
 where `destination_folder` is the name of the folder in which the submodule will reside within the parent repo.
 
 ### Issues and commenting when the paper is in a submodule
@@ -59,14 +59,14 @@ Updating a submodule when it has been updated on the remote repository can be do
 One option is to (1) change directories to inside the submodule, and pull changes; followed by (2) changing directories to the parent repository, stage and push changes there.
 
 Alternatively, this can be done in one step from the parent repository with the command 
-~~~
+```
 git submodule update --remote --merge
-~~~
+```
 
 It can be helpful to create an 'alias' for this that makes the syntax easier. Within a repository, 
-~~~
+```
 git config alias.supdate 'submodule update --remote --merge'
-~~~
+```
 or add the `--global` option and do this only once per machine.  Then `git spull` does the work of updating submodules.
 
 ### Pushing content to submodules
@@ -76,74 +76,75 @@ If content inside a submodule (for example, a /paper/ folder) is changed from th
 2. second, change directories to the parent repository, and stage and push changes.
 
 Alternatively, this can be accomplished from the parent directory with an alias `spush`, which can be set up by 
-~~~
+```
 git config alias.spush 'push --recurse-submodules=on-demand'
-~~~
+```
 
 ### Removing submodules
 
 If a submodule ever needs to be removed from a project, do so using the following three steps ([source](https://stackoverflow.com/a/36593218)):
 
 1. Remove the submodule entry from .git/config
-    ~~~
+    ```
     git submodule deinit -f path/to/submodule
-    ~~~
+    ```
 2. Remove the submodule directory from the superproject's .git/modules directory
-    ~~~
+    ```
     rm -rf .git/modules/path/to/submodule
-    ~~~
+    ```
 3.  Remove the entry in .gitmodules and remove the submodule directory located at path/to/submodule
-    ~~~
+    ```
     git rm -f path/to/submodule
-    ~~~ 
+    ``` 
 
 
 
 ##  Setting up SSL access to the git repo on the BNR dashboard server.
 
 1.  Create a SSH key.  See Github instructions [here](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).  Do so from your home directory (e.g., /andrew/) and accept the default save location (which will be something like `/andrew/.ssh/id_ed25519`).  
-    ~~~
+    ```
     $ ssh-keygen -t ed25519 -C "your_email@example.com"
-    ~~~
+    ```
     When prompted, create a passphrase (e.g., do not leave blank) so that this key can only be used by you.
 
 2.  Add the SSH key to the SSH agent
 
-    1. Start the ssh-agent in the background (TODO: add instructions to have this happen automatically; may need to be done at the beginning of each session)
-    ~~~
+    1. Start the ssh-agent in the background
+    ```
     eval "$(ssh-agent -s)"
-    ~~~
+    ```
 
     2. Add the SSH private key to the ssh-agent.  
-    ~~~
+    ```
     ssh-add ~/.ssh/id_ed25519
-    ~~~
+    ```
     You should be prompted to enter your password.
 
 
-3.   Add the new SSH key to your github account.  (Github instructions [here](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).)
-    1. Copy the contents of your public key.  I used the Nano text editor to do so:
-        ~~~
-        $ nano ~/.ssh/id_ed25519.pub
-        ~~~
-        which opens the contents of the file, that you can then copy and paste. (Note the `clip` command suggested by Github is not available in our environment; not also that `ctrl + ^` is the copy command in Nano.)
+3.   Add the new SSH key to your github account.  
 
-    2.  Follow instructions [here](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) to add these details to a new SSH key on your Github account.
+    1. Copy the contents of your public key.  For instance, you can use the Nano text editor to do so
+    ```
+    $ nano ~/.ssh/id_ed25519.pub
+    ```
+    This opens the contents of the file, that you can then copy and paste. 
+
+    2.    Follow instructions [here](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) to add these details to a new SSH key on your Github account.
 
 
 4.  Configure the `dashboard` repository to work with SSH.  To do so globally, use
-    ~~~
+    ```
     git config --global url.ssh://git@github.com/.insteadOf https://github.com/
-    ~~~
+    ```
     Check that this has worked correctly by investigating your global `.gitconfig` file. Type:
-    ~~~
+    ```
     nano ~/.gitconfig
-    ~~~
+    ```
     and you should see (among other things) the following:
-    ~~~
+    ```
     [url "ssh://git@github.com/"]
         insteadOf = https://github.com/
-    ~~~
+    ```
     Note that it is important that either _both_ URLs include a trailing slash ("/") or _neither_ URL includes a trailing slash, but these must be consistent or you will get an error.
 
     
