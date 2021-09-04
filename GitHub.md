@@ -100,3 +100,54 @@ If a submodule ever needs to be removed from a project, do so using the followin
     ~~~
     git rm -f path/to/submodule
     ~~~ 
+
+
+
+##  Setting up SSL access to the git repo on the BNR dashboard server.
+
+1.  Create a SSH key.  See Github instructions [here](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).  Do so from your home directory (e.g., /andrew/) and accept the default save location (which will be something like `/andrew/.ssh/id_ed25519`).  
+    ~~~
+    $ ssh-keygen -t ed25519 -C "your_email@example.com"
+    ~~~
+    When prompted, create a passphrase (e.g., do not leave blank) so that this key can only be used by you.
+
+2.  Add the SSH key to the SSH agent
+
+    1. Start the ssh-agent in the background (TODO: add instructions to have this happen automatically; may need to be done at the beginning of each session)
+    ~~~
+    eval "$(ssh-agent -s)"
+    ~~~
+
+    2. Add the SSH private key to the ssh-agent.  
+    ~~~
+    ssh-add ~/.ssh/id_ed25519
+    ~~~
+    You should be prompted to enter your password.
+
+
+3.   Add the new SSH key to your github account.  (Github instructions [here](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).)
+    1. Copy the contents of your public key.  I used the Nano text editor to do so:
+        ~~~
+        $ nano ~/.ssh/id_ed25519.pub
+        ~~~
+        which opens the contents of the file, that you can then copy and paste. (Note the `clip` command suggested by Github is not available in our environment; not also that `ctrl + ^` is the copy command in Nano.)
+
+    2.  Follow instructions [here](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) to add these details to a new SSH key on your Github account.
+
+
+4.  Configure the `dashboard` repository to work with SSH.  To do so globally, use
+    ~~~
+    git config --global url.ssh://git@github.com/.insteadOf https://github.com/
+    ~~~
+    Check that this has worked correctly by investigating your global `.gitconfig` file. Type:
+    ~~~
+    nano ~/.gitconfig
+    ~~~
+    and you should see (among other things) the following:
+    ~~~
+    [url "ssh://git@github.com/"]
+        insteadOf = https://github.com/
+    ~~~
+    Note that it is important that either _both_ URLs include a trailing slash ("/") or _neither_ URL includes a trailing slash, but these must be consistent or you will get an error.
+
+    
