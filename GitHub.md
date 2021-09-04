@@ -26,11 +26,7 @@ This means we will version both **data** and **code**.
 - When initializing the repository, all files of the following types should be set to be tracked using git-lfs:  *.pdf, *.png, *.dta, *.csv. This is accomplished by executing the following steps at the command line, from within the repository:
 ~~~
 git lfs install
-git lfs track "*.pdf"
-git lfs track "*.png"
-git lfs track "*.dta"
-git lfs track "*.csv"
-git lfs track "*.xls*"
+git lfs track "*.pdf" "*.png" "*.dta" "*.csv" "*.xls*"
 git add .gitattributes
 git commit -m "LFS track pdf, png, dta, csv files"
 git push
