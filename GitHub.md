@@ -22,6 +22,8 @@ We will version all files (with the exception of anything in a /temp/ folder), b
 
 This means we will version both **data** and **code**.
 
+### Git LFS : installation and repo set up
+
 - See [here](https://git-lfs.github.com/) for instructions to install git-lfs on your local machine.
 - When initializing the repository, all files of the following types should be set to be tracked using git-lfs:  *.pdf, *.png, *.dta, *.csv. This is accomplished by executing the following steps at the command line, from within the repository:
 ```
@@ -33,6 +35,10 @@ git push
 ```
 - Note that not all users need to do this; it only needs to be done once per repository.
 - If a project anticipates other large/binary file types to be kept under version control, those file types should be added to the list tracked by LFS as above.
+
+### Git LFS : troubleshooting
+
+When you are cloning a repo for which LFS has already been set up, you will need to initialize LFS for that local repo. Github Desktop automatically prompts you to do so when you are cloning the repo, and is recommended for cloning such repos. If you are running into any LFS related issue (including .dta files not being recognized by Stata, for example), you can always run `git lfs install` on GitBash to ensure LFS has properly been initialized (it cannot hurt to run this even if it has indeed been initialized before). Other commands that may come in handy are `git lfs update` in case of some errors (which GitBash would tell you to run), and `git lfs -ls files` to list the files currently tracked under LFS as a way to check the set up.
 
 ##  Submodules
 
