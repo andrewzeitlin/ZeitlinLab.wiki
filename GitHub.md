@@ -38,7 +38,9 @@ git push
 
 ### Git LFS : troubleshooting
 
-When you are cloning a repo for which LFS has already been set up, you will need to initialize LFS for that local repo. Github Desktop automatically prompts you to do so when you are cloning the repo, and is recommended for cloning such repos. If you are running into any LFS related issue (including .dta files not being recognized by Stata, for example), you can always run `git lfs install` on GitBash to ensure LFS has properly been initialized (it cannot hurt to run this even if it has indeed been initialized before). Other commands that may come in handy are `git lfs update` in case of some errors (which GitBash would tell you to run), and `git lfs -ls files` to list the files currently tracked under LFS as a way to check the set up.
+When you are cloning a repo for which LFS has already been set up, you will need to initialize LFS for that local repo. Github Desktop automatically prompts you to do so when you are cloning the repo, and is recommended for cloning such repos. If you are running into any LFS related issue (including .dta files not being recognized by Stata, for example), you can always run `git lfs install` on GitBash to ensure LFS has properly been initialized (it cannot hurt to run this even if it has indeed been initialized before). Other commands that may come in handy are `git lfs update` in case of some errors (which GitBash would tell you to run), and `git lfs ls-files` to list the files currently tracked under LFS as a way to check the set up.
+
+More helpful troubleshooting steps are outlined in [this slack message](https://gui2de.slack.com/archives/CV8EK6A8Y/p1706809600804549).
 
 ##  Submodules
 
